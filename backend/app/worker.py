@@ -61,6 +61,11 @@ class GradingWorker:
 
     async def _slot(self, stop: asyncio.Event) -> None:
         while not stop.is_set():
+            # Clear the previous notification before checking the queue.
+            # This prevents a new-job notification from being lost
+            # between the database check and the wait below.
+            self._wakeup.clear()
+
             try:
                 worked = await self.run_once()
             except Exception:
@@ -68,9 +73,11 @@ class GradingWorker:
                 logger.exception("Worker iteration failed")
                 worked = False
             if not worked:
-                self._wakeup.clear()
                 try:
-                    await asyncio.wait_for(self._wakeup.wait(), timeout=self._poll_interval)
+                    await asyncio.wait_for(
+                        self._wakeup.wait(),
+                        timeout=self._poll_interval,
+                    )
                 except TimeoutError:
                     pass
 
