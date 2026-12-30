@@ -87,8 +87,6 @@ Open http://localhost:8000. API docs are at http://localhost:8000/docs.
 
 ## Deployment
 
-## Deployment
-
 The live deployment has been archived in December 30th 2006.
 The original deployment configuration is preserved
 for reference in `render.yaml`.
