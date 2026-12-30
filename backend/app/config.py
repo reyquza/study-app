@@ -83,7 +83,9 @@ MAX_CONCURRENT_PASSWORD_HASHES = 2
 # process; set RUN_WORKER_IN_PROCESS=false and run `python -m app.worker` to scale it separately.
 RUN_WORKER_IN_PROCESS = os.getenv("RUN_WORKER_IN_PROCESS", "true").lower() == "true"
 WORKER_CONCURRENCY = int(os.getenv("WORKER_CONCURRENCY", "4"))
-WORKER_POLL_INTERVAL_SECONDS = 1.0
+WORKER_POLL_INTERVAL_SECONDS = float(
+    os.getenv("WORKER_POLL_INTERVAL_SECONDS", "5")
+)
 JOB_LEASE = timedelta(minutes=3)
 GRADING_MAX_ATTEMPTS = 3
 # How often the worker asks the API whether the grading model still exists (not billed).
